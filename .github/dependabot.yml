@@ -9,6 +9,10 @@ updates:
       backend-python:
         patterns:
           - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: npm
     directory: /frontend
@@ -19,6 +23,10 @@ updates:
       frontend-node:
         patterns:
           - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: github-actions
     directory: /
@@ -29,6 +37,10 @@ updates:
       actions:
         patterns:
           - "*"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
 
   - package-ecosystem: docker
     directories:
@@ -38,3 +50,11 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+      # Runtime upgrades are planned changes; keep the image on the documented 3.12 line.
+      - dependency-name: "python"
+        update-types:
+          - "version-update:semver-minor"
