@@ -1,0 +1,20 @@
+# Caddy reverse proxy for the Northvault API.
+# Caddy obtains and renews TLS certificates automatically for API_DOMAIN
+# (DNS must point at this server and ports 80/443 must be reachable).
+
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		-Server
+		-X-Powered-By
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+	}
+
+	reverse_proxy backend:8000
+
+	log {
+		output stdout
+		format json
+	}
+}
